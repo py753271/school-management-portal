@@ -1,0 +1,16 @@
+data/
+.env
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+node_modules/
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.log
+public/icon-192.png
+public/icon-512.png
+

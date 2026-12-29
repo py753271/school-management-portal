@@ -1,0 +1,26 @@
+import {spawn,spawnSync} from 'node:child_process';
+import {mkdtempSync,writeFileSync} from 'node:fs';
+import {randomBytes} from 'node:crypto';
+import {tmpdir} from 'node:os';
+import {join,dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {icon192,icon512} from './icon-assets.mjs';
+const root=dirname(fileURLToPath(import.meta.url));
+writeFileSync(join(root,'public','icon-192.png'),Buffer.from(icon192,'base64'));
+writeFileSync(join(root,'public','icon-512.png'),Buffer.from(icon512,'base64'));
+const dir=mkdtempSync(join(tmpdir(),'local-school-demo-'));
+const db=join(dir,'full-school-demo.sqlite');
+const env={...process.env,SCHOOL_DATA_DIR:dir,SCHOOL_DB:db,SCHOOL_HOST:'127.0.0.1',PORT:process.env.PORT||'4173'};
+for(const role of ['PRINCIPAL','TEACHER','STUDENT'])env['DEMO_'+role+'_PASSWORD']=randomBytes(18).toString('base64url');
+delete env.SCHOOL_ORIGIN; delete env.SCHOOL_SECURE_COOKIE; delete env.OPENROUTER_API_KEY; delete env.SCHOOL_INITIAL_PASSWORD;
+const result=spawnSync(process.execPath,[join(root,'seed-full-demo.mjs'),db],{cwd:root,env,stdio:'inherit'});
+if(result.status!==0)process.exit(result.status||1);
+console.log('Local synthetic demo: http://127.0.0.1:'+env.PORT+' | School code: DEMO');
+console.log('Principal: principal / '+env.DEMO_PRINCIPAL_PASSWORD);
+console.log('Teacher: teacher / '+env.DEMO_TEACHER_PASSWORD);
+console.log('Student: DEMO-1 / '+env.DEMO_STUDENT_PASSWORD);
+console.log('Only fictional records. This run uses a new isolated temporary database.');
+const child=spawn(process.execPath,[join(root,'server.mjs'),'--demo'],{cwd:root,env,stdio:'inherit'});
+child.on('error',()=>{process.exitCode=1});child.on('exit',code=>{process.exitCode=code??0});
+for(const sig of ['SIGINT','SIGTERM'])process.on(sig,()=>child.kill());
+

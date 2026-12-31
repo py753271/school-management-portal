@@ -8,6 +8,10 @@ An independent, mobile-first school management project by Pradeep Yadav. It is d
 
 The hosted demo uses fictional school records for presentation only. Free hosting may take a moment to wake up; do not enter real student information.
 
+## Download the blank-school edition
+
+[Download blank-school v0.2.2 (ZIP)](https://github.com/py753271/school-management-portal/archive/refs/heads/blank-school-v0.2.2.zip) — original application server, schema and UI, with the blank-school launcher as default. No sample records or database are included; use your own school code, school name and principal password. Follow the setup instructions in the archive. The local synthetic demo and hosted presentation remain separate.
+
 ## Features
 
 - Principal: manage school, teacher and student accounts, class assignments, timetables and notices.

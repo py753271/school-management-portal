@@ -1,46 +1,38 @@
-# School Management Portal
+# School Management Portal — Blank-school edition v0.2.2
 
-An independent, mobile-first school management project by Pradeep Yadav. It is designed for Classes 1–12, with principal, teacher and student portals.
+This downloadable edition uses the original v0.2.2 application server, schema and frontend under the MIT license, with a blank-school launcher as the default. No database, student or teacher records, sample academic data, or passwords are shipped. The first startup creates exactly one school and one principal account from values supplied by you. Teachers, students, classes, subjects, attendance, assignments, marks, timetables and notices are entered later through the user interface.
 
-## Live presentation demo
+The optional fictional demonstration remains separate: [Live presentation demo](https://school-portal-presentation-demo.onrender.com/). Use it only to see populated examples; it is not the database delivered with this download.
 
-[Open the School Management Portal demo](https://school-portal-presentation-demo.onrender.com/)
+## Local setup on Windows
 
-The hosted demo uses fictional school records for presentation only. Free hosting may take a moment to wake up; do not enter real student information.
+Install Node.js 24.x, extract the ZIP and open PowerShell in the extracted folder.
 
-## Features
+```powershell
+npm ci
+$env:SCHOOL_CODE = Read-Host "Your unique school code"
+$env:SCHOOL_NAME = Read-Host "Your school name"
+$secure = Read-Host "Create principal password (at least 12 characters)" -AsSecureString
+$env:SCHOOL_INITIAL_PASSWORD = [System.Net.NetworkCredential]::new('', $secure).Password
+npm start
+```
 
-- Principal: manage school, teacher and student accounts, class assignments, timetables and notices.
-- Teacher: mark attendance, publish assignments, record marks and review authorized class/student progress.
-- Student: view their own attendance, assignments, results, timetable and notices.
-- Responsive PWA, REST-style JSON API, Node.js 24 and built-in SQLite. No required external AI or paid API.
-- Optional AI draft support for staff is separate from core academic operations.
+Open the local address printed in the terminal, normally http://127.0.0.1:4173. Sign in using your school code, username `principal`, and your own password. The password is not included or printed by the application. Keep the terminal running. On subsequent runs, use the same project folder and `npm start`; the existing database in the ignored `data/` folder is retained. Do not commit it to Git.
 
-## Run the local demo
-
-Requirements: Node.js 24.x and npm.
+## Local setup on macOS or Linux
 
 ```sh
 npm ci
-npm run demo
+read -r -p "School code: " SCHOOL_CODE
+read -r -p "School name: " SCHOOL_NAME
+read -r -s -p "Principal password (12+ characters): " SCHOOL_INITIAL_PASSWORD
+echo
+export SCHOOL_CODE SCHOOL_NAME SCHOOL_INITIAL_PASSWORD
+npm start
 ```
 
-Open http://127.0.0.1:4173 in your browser. The terminal prints the three **fresh synthetic-demo credentials**; use school code `DEMO`. Every run seeds a separate temporary database. The local demo binds to loopback only. No actual student or teacher data is supplied.
+## Important boundaries
 
-## Blank-school development mode
-
-For local development only, set a unique `SCHOOL_INITIAL_PASSWORD` (12+ characters), `SCHOOL_CODE` and `SCHOOL_NAME` in your environment, and run `npm run school`. The first run creates a blank school and one principal account; initial password is not embedded in source or printed to logs. Existing development records are kept in `data/`, ignored by Git.
-
-Do not use the demo or SQLite free hosting for real student data. Before any real-school deployment, use approved hosting, verified HTTPS, secure cookies, safeguarding/privacy controls, backups and capacity/security testing; moving to a production database is recommended for larger schools. Non-loopback service requires `SCHOOL_ORIGIN` (HTTPS) and `SCHOOL_SECURE_COOKIE=1`.
-
-## Scope and security
-
-- This repository contains sanitized application source and synthetic demo generation, not the private hosting history, account credentials, real school records, or databases.
-- Data and credentials must never be committed. Do not use public credentials with real data.
-- The public presentation demo wrapper requires an HTTPS origin and explicit per-role demo passwords supplied as private environment variables. Optional AI is disabled in that demo.
-- The public source is a demonstration, not a certified production school system. Additional production review is required for private student records.
-
-## License
+For local development and demonstration only. Do not expose the local server or use it for real student records without approved hosting, HTTPS, secure cookies, safeguarding/privacy review, backups and security/capacity testing. The user-entered data stays in the local database. This archive is source code, not an APK or Windows installer.
 
 MIT — see [LICENSE](LICENSE).
-

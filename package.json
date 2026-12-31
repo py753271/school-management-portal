@@ -7,10 +7,7 @@
     "node": "24.x"
   },
   "scripts": {
-    "start": "node local-demo.mjs",
-    "demo": "node local-demo.mjs",
-    "school": "node local-school.mjs",
-    "start:hosted-demo": "node public-demo.mjs"
+    "start": "node local-school.mjs",
+    "school": "node local-school.mjs"
   }
 }
-

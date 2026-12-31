@@ -2,6 +2,12 @@
 
 An independent, mobile-first school management project by Pradeep Yadav. It is designed for Classes 1–12, with principal, teacher and student portals.
 
+## Live presentation demo
+
+[Open the School Management Portal demo](https://school-portal-presentation-demo.onrender.com/)
+
+The hosted demo uses fictional school records for presentation only. Free hosting may take a moment to wake up; do not enter real student information.
+
 ## Features
 
 - Principal: manage school, teacher and student accounts, class assignments, timetables and notices.
